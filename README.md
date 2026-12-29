@@ -1,2 +1,42 @@
-# Triage-Bed-ICU
-C++ Win32 app for emergency room triage and bed allocation using a priority queue, with doctor routing and a live dashboard.
+# Emergency Room Triage & Bed Allocation System
+
+A Windows desktop app (C++ / Win32) that classifies emergency patients from their vital signs, queues them by priority, allocates beds and assigns doctors.
+
+![Main window](docs/screenshot.png)
+
+## Features
+
+- 5-level triage from heart rate, systolic BP, SpO2 and temperature (Level 1 is the most critical)
+- Priority queue: lowest level first, then first come, first served
+- Bed allocation with fallback rules, and at most 3 ICU beds for Level 2 patients
+- Asks before moving a Level 2 patient out of a full ICU for a waiting Level 1 patient
+- Doctor routing by specialty and workload
+- Live dashboard, event log and demo patients
+
+## Bed rules
+
+| Level | Preferred | Fallback |
+|---|---|---|
+| 1 Critical | ICU (5) | Waits, with a warning |
+| 2 Emergent | ICU | Ward (8) |
+| 3 Urgent | Ward | Observation (6) |
+| 4 and 5 | Observation | Waits |
+
+## Build and run
+
+1. In Visual Studio, create an **Empty Project** (C++).
+2. Add `src/ER_Triage.cpp` to Source Files.
+3. Press **Ctrl+F5**, then click **Load Demo Patients**.
+
+## Documents
+
+- [Project report](docs/Project_Report.pdf)
+- [Presentation](docs/Presentation.pdf)
+
+## Team
+
+Abdelrahman Amr Shawky, Adam Ahmed Reda, AlHussein Mohamed Hassan, Ibrahim Mohamed Gaber, Ahmed Ehab Fathy, Abanoub Khalil
+
+BIS261 Field Training (1) final project. Supervised by Dr. Mostafa Elmohndes and Eng. Alshimaa Teaima.
+
+> Educational project only. The triage thresholds are simplified and not for clinical use.
